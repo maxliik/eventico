@@ -116,12 +116,18 @@ function Navbar() {
 // ==================== HERO SECTION ====================
 function HeroSection() {
   const letters = "EVENTICO".split("")
-  const [timeLeft, setTimeLeft] = useState(calculateTimeLeft())
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+    expired: false,
+  })
 
-  function calculateTimeLeft() {
-    const targetDate = new Date("December 27, 2025 00:00:00").getTime()
+  const calculateTimeLeft = () => {
+    const eventDate = new Date("2025-12-27T09:00:00").getTime()
     const now = new Date().getTime()
-    const difference = targetDate - now
+    const difference = eventDate - now
 
     if (difference <= 0) {
       return { days: 0, hours: 0, minutes: 0, seconds: 0, expired: true }
@@ -166,27 +172,39 @@ function HeroSection() {
       id="home"
       className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-16"
     >
-      {/* Background gradients */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#325760]/50 via-[#294a51]/40 to-[#213a45]/50" />
-      <div className="absolute inset-0 bg-gradient-to-tr from-[#213a45]/40 via-transparent to-[#325760]/30" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#294a51]/20 to-[#325760]/40" />
+      {/* ===== VIMEO VIDEO BACKGROUND ===== */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {/* Vimeo iframe with background autoplay settings */}
+        <div className="relative w-full h-full">
+          <iframe
+            src="https://player.vimeo.com/video/1148033418?autoplay=1&loop=1&muted=1&background=1&controls=0&quality=720p&title=0&byline=0&portrait=0"
+            className="absolute top-0 left-0 w-full h-full"
+            frameBorder="0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowFullScreen
+            style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%" }}
+            title="EVENTICO Background Video"
+          />
+        </div>
+        {/* Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/50 z-1"></div>
+      </div>
 
-      {/* Floating orbs */}
-      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[#325760]/40 rounded-full blur-3xl animate-pulse" />
+      {/* ===== EXISTING VISUAL EFFECTS (KEPT FOR DEPTH) ===== */}
+      {/* Floating orbs - opacity reduced to blend with video */}
+      <div className="absolute top-1/4 left-1/4 w-80 h-80 bg-[#325760]/20 rounded-full blur-3xl animate-pulse z-2" />
       <div
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#294a51]/30 rounded-full blur-3xl animate-pulse"
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#294a51]/15 rounded-full blur-3xl animate-pulse z-2"
         style={{ animationDelay: "-3s" }}
       />
-      <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-[#213a45]/40 rounded-full blur-2xl animate-pulse" />
+      <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-[#213a45]/20 rounded-full blur-2xl animate-pulse z-2" />
       <div
-        className="absolute bottom-1/3 left-1/3 w-72 h-72 bg-[#325760]/25 rounded-full blur-3xl animate-pulse"
+        className="absolute bottom-1/3 left-1/3 w-72 h-72 bg-[#325760]/15 rounded-full blur-3xl animate-pulse z-2"
         style={{ animationDelay: "-2s" }}
       />
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(50,87,96,0.15)_1px,transparent_1px),linear-gradient(90deg,rgba(50,87,96,0.15)_1px,transparent_1px)] bg-[size:80px_80px]" />
-
-      <div className="relative z-10 text-center px-4 mt-8">
+      {/* ===== EXISTING CONTENT (UNCHANGED) ===== */}
+      <div className="relative z-30 text-center px-4 mt-8">
         {/* Main title */}
         <motion.div
           variants={containerVariants}
@@ -223,7 +241,7 @@ function HeroSection() {
           transition={{ delay: 1.5, duration: 0.8, ease: "easeOut" }}
           className="text-3xl md:text-5xl lg:text-6xl font-bold mb-8"
         >
-          <span className="text-[#325760]">E-Commerce Event 2025</span>
+          <span className="text-[#FFFFFF]">Commercial & Communication Event</span>
         </motion.h2>
 
         {/* Countdown Timer */}
@@ -295,7 +313,6 @@ function HeroSection() {
           </button>
         </motion.div>
       </div>
-      {/* Removed scroll indicator */}
     </section>
   )
 }
@@ -390,6 +407,10 @@ function SpeakersSection() {
       name: "Serine Zemrani",
       image: "https://i.imgur.com/U8Ajxf6.jpeg",
     },
+    {
+      name: "Amin Dib",
+      image: "https://i.imgur.com/H2OB59l.jpeg",
+    },
   ]
 
   return (
@@ -422,7 +443,7 @@ function SpeakersSection() {
               className="group relative"
             >
               <div className="relative overflow-hidden rounded-lg bg-gradient-to-b from-[#325760]/20 to-[#294a51]/20 p-1">
-                <div className="bg-black/80 rounded-lg overflow-hidden">
+                <div className="bg-black rounded-lg overflow-hidden">
                   <div className="relative aspect-square overflow-hidden">
                     <img
                       src={speaker.image || "/placeholder.svg"}
@@ -498,7 +519,7 @@ function LocationSection() {
           {[
             { icon: MapPin, title: "Location", value: "HIS University, Algiers" },
             { icon: Calendar, title: "Date", value: "December 27, 2025" },
-            { icon: Users, title: "Capacity", value: "More than 500 Attendees" },
+            { icon: Users, title: "Capacity", value: "More than 120 Attendees" },
           ].map((item, index) => (
             <motion.div
               key={item.title}
@@ -1086,10 +1107,10 @@ function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="flex flex-col items-center md:items-start">
             <h3 className="text-[#325760] font-semibold uppercase tracking-wider mb-4">Contact</h3>
-            <ul className="space-y-3 text-gray-400">
-              <li className="flex items-center gap-2">
+            <ul className="space-y-3 text-gray-400 text-center md:text-left">
+              <li className="flex items-center gap-2 justify-center md:justify-start">
                 <Mail size={16} className="flex-shrink-0" />
                 <span className="break-all">eventicooalgeria@gmail.com</span>
               </li>
